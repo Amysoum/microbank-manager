@@ -1,0 +1,328 @@
+/* =====================================================================
+   MicroBank Manager - Design System
+   Palette : bleu nuit (#0b1f3a) + accent emeraude (#0e9f8e)
+   Police  : Inter (Google Fonts)
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --mb-navy: #0b1f3a;
+    --mb-navy-light: #12305c;
+    --mb-emerald: #0e9f8e;
+    --mb-emerald-light: #e6f7f5;
+    --mb-bg: #f5f7fa;
+    --mb-text: #1c2b3a;
+    --mb-text-muted: #66748c;
+    --mb-border: #e3e8ef;
+    --mb-danger: #d64545;
+    --mb-warning: #e0a521;
+    --mb-radius: 14px;
+    --mb-radius-sm: 10px;
+    --mb-shadow: 0 2px 12px rgba(11, 31, 58, 0.06);
+    --mb-shadow-hover: 0 10px 24px rgba(11, 31, 58, 0.12);
+}
+
+* { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+body {
+    background-color: var(--mb-bg);
+    color: var(--mb-text);
+}
+
+/* ===================== Navbar ===================== */
+.mb-navbar {
+    background: var(--mb-navy);
+    padding: 0.9rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.mb-navbar .navbar-brand {
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.mb-navbar .navbar-brand .brand-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--mb-emerald);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.mb-navbar .nav-link {
+    color: rgba(255,255,255,0.65) !important;
+    font-weight: 500;
+    font-size: 0.92rem;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+}
+
+.mb-navbar .nav-link:hover,
+.mb-navbar .nav-link.active {
+    color: #fff !important;
+    background: rgba(255,255,255,0.08);
+}
+
+.mb-user-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.85rem;
+}
+
+.mb-role-badge {
+    background: var(--mb-emerald);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.28em 0.65em;
+    border-radius: 20px;
+}
+
+.mb-back-link {
+    color: rgba(255,255,255,0.85) !important;
+    font-weight: 500;
+    font-size: 0.88rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: all 0.15s ease;
+}
+.mb-back-link:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff !important;
+}
+
+.mb-logout-btn {
+    background: transparent;
+    border: 1px solid rgba(214,69,69,0.5);
+    color: #ff8080 !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+.mb-logout-btn:hover {
+    background: var(--mb-danger);
+    border-color: var(--mb-danger);
+    color: #fff !important;
+}
+
+/* ===================== Page headers ===================== */
+.mb-page-title {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--mb-navy);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+.mb-page-title .title-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--mb-emerald-light);
+    color: var(--mb-emerald);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+/* ===================== Cards ===================== */
+.mb-card {
+    background: #fff;
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius);
+    box-shadow: var(--mb-shadow);
+}
+
+.mb-welcome-card {
+    background: linear-gradient(120deg, var(--mb-navy) 0%, var(--mb-navy-light) 100%);
+    color: #fff;
+    border-radius: var(--mb-radius);
+    padding: 1.75rem 2rem;
+    box-shadow: var(--mb-shadow);
+}
+.mb-welcome-card h3 { font-weight: 800; margin-bottom: 0.25rem; }
+.mb-welcome-card p { color: rgba(255,255,255,0.7); margin: 0; }
+.mb-welcome-card .role-pill {
+    background: var(--mb-emerald);
+    color: #fff;
+    padding: 0.15em 0.6em;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.85em;
+}
+
+/* ===================== Feature / stat cards ===================== */
+.mb-feature-card {
+    background: #fff;
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius);
+    padding: 1.75rem;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+    box-shadow: var(--mb-shadow);
+    transition: all 0.18s ease;
+}
+.mb-feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--mb-shadow-hover);
+    color: inherit;
+    border-color: var(--mb-emerald);
+}
+.mb-feature-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 1rem;
+}
+.mb-icon-clients { background: #e7f0ff; color: #2563eb; }
+.mb-icon-comptes { background: var(--mb-emerald-light); color: var(--mb-emerald); }
+.mb-icon-operations { background: #fff3e0; color: #e08a21; }
+
+.mb-feature-card h5 { font-weight: 700; color: var(--mb-navy); margin-bottom: 0.25rem; }
+.mb-feature-card p { color: var(--mb-text-muted); font-size: 0.9rem; margin: 0; }
+
+/* ===================== Buttons ===================== */
+.mb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: var(--mb-radius-sm);
+    padding: 0.55rem 1.1rem;
+    border: none;
+    transition: all 0.15s ease;
+    text-decoration: none;
+}
+.mb-btn-primary { background: var(--mb-emerald); color: #fff; }
+.mb-btn-primary:hover { background: #0c8a7b; color: #fff; }
+.mb-btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--mb-border);
+    color: var(--mb-text);
+}
+.mb-btn-outline:hover { border-color: var(--mb-navy); color: var(--mb-navy); }
+.mb-btn-danger-outline {
+    background: transparent;
+    border: 1.5px solid #f3caca;
+    color: var(--mb-danger);
+}
+.mb-btn-danger-outline:hover { background: var(--mb-danger); color: #fff; border-color: var(--mb-danger); }
+.mb-btn-sm { padding: 0.35rem 0.75rem; font-size: 0.82rem; }
+
+/* ===================== Forms ===================== */
+.mb-form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--mb-navy);
+    margin-bottom: 0.35rem;
+}
+.mb-form-control {
+    border: 1.5px solid var(--mb-border);
+    border-radius: var(--mb-radius-sm);
+    padding: 0.6rem 0.85rem;
+    font-size: 0.92rem;
+    transition: all 0.15s ease;
+}
+.mb-form-control:focus {
+    border-color: var(--mb-emerald);
+    box-shadow: 0 0 0 3px rgba(14,159,142,0.12);
+    outline: none;
+}
+
+/* ===================== Table ===================== */
+.mb-table thead th {
+    background: #f8fafc;
+    color: var(--mb-text-muted);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid var(--mb-border);
+    padding: 0.9rem 1rem;
+}
+.mb-table tbody td {
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--mb-border);
+    vertical-align: middle;
+}
+.mb-table tbody tr:hover { background: #fafbfc; }
+
+/* ===================== Badges ===================== */
+.mb-badge {
+    display: inline-block;
+    padding: 0.3em 0.75em;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+.mb-badge-actif { background: var(--mb-emerald-light); color: var(--mb-emerald); }
+.mb-badge-inactif { background: #eef0f3; color: var(--mb-text-muted); }
+.mb-badge-bloque { background: #fff3d6; color: #a3730a; }
+.mb-badge-cloture { background: #eef0f3; color: var(--mb-text-muted); }
+.mb-badge-count { background: var(--mb-navy); color: #fff; }
+
+/* ===================== Pagination ===================== */
+.mb-pagination .page-link {
+    border: 1.5px solid var(--mb-border);
+    color: var(--mb-text);
+    margin: 0 3px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.88rem;
+}
+.mb-pagination .page-item.active .page-link {
+    background: var(--mb-navy);
+    border-color: var(--mb-navy);
+    color: #fff;
+}
+
+/* ===================== Alerts ===================== */
+.mb-alert {
+    border-radius: var(--mb-radius-sm);
+    border: none;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+.mb-alert-danger { background: #fdecec; color: #a32424; }
+.mb-alert-success { background: var(--mb-emerald-light); color: #0c7b6d; }
