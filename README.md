@@ -1,8 +1,24 @@
 # MicroBank Manager
 
-Application web de gestion d'une institution de microfinance, developpee en Java Jakarta EE (Servlets, JSP, JSTL, JPA/Hibernate) dans le cadre du module Developpement Web Java - Licence 3 IAGE, ISI.
+Application web de gestion d'une institution de microfinance, developpee en Java Jakarta EE dans le cadre du module Developpement Web Java - Licence 3 IAGE, Institut Superieur d'Informatique (ISI), Dakar.
 
-## Prerequis
+Enseignant : M. GAYE Abdoulaye
+
+## Outils et technologies utilises
+
+- **Langage** : Java 17
+- **Framework web** : Jakarta EE (Servlets 6.0, JSP, JSTL)
+- **Persistance** : JPA / Hibernate 6.4 (EntityManager, transactions)
+- **Base de donnees** : PostgreSQL
+- **Serveur d'application** : Apache Tomcat 10.1+
+- **Gestion de projet / build** : Apache Maven
+- **Generation de PDF** : bibliotheque iText 8
+- **Frontend** : Bootstrap 5, Bootstrap Icons, CSS personnalise
+- **Architecture** : MVC (Model-View-Controller), couche DAO pour l'acces aux donnees
+- **Securite** : authentification via HttpSession, protection des pages via un Filter Jakarta EE
+- **Versionnement** : Git / GitHub
+
+## Prerequis pour executer le projet
 
 - JDK 17 ou superieur
 - Apache Maven 3.9+
@@ -13,13 +29,7 @@ Application web de gestion d'une institution de microfinance, developpee en Java
 
 Creez une base PostgreSQL nommee microbank :
 
-psql -U postgres -c "CREATE DATABASE microbank;"
-
-Puis executez le script de creation des tables et des donnees de test, situe a la racine du projet :
-
-psql -U postgres -d microbank -f database.sql
-
-Ce script cree les 4 tables (users, clients, accounts, operations), leurs index, et insere quelques donnees de demonstration (2 utilisateurs, 2 clients, 2 comptes).
+Ce script cree les 4 tables (users, clients, accounts, operations), leurs index, et insere des donnees de demonstration.
 
 ## 2. Configuration de persistence.xml
 
@@ -27,19 +37,11 @@ Le fichier de configuration JPA se trouve dans src/main/resources/META-INF/persi
 
 Adaptez les proprietes de connexion a votre environnement PostgreSQL local :
 
-jakarta.persistence.jdbc.url = jdbc:postgresql://localhost:5432/microbank
-jakarta.persistence.jdbc.user = postgres
-jakarta.persistence.jdbc.password = VOTRE_MOT_DE_PASSE
-
-hibernate.hbm2ddl.auto est configure sur update : Hibernate maintient automatiquement le schema coherent avec les entites si vous modifiez le modele par la suite.
+`hibernate.hbm2ddl.auto` est configure sur `update` : Hibernate maintient automatiquement le schema coherent avec les entites.
 
 ## 3. Compilation et lancement
 
 ### Compiler le projet
-
-Depuis la racine du projet :
-
-mvn clean package
 
 Cela genere le fichier target/microbank-manager.war.
 
@@ -49,51 +51,70 @@ Copiez le fichier .war genere dans le dossier webapps de votre installation Tomc
 
 ### Acceder a l'application
 
-Ouvrez votre navigateur a l'adresse :
-
-http://localhost:8080/microbank-manager/
-
 (adaptez le port si votre instance Tomcat utilise un port different du port par defaut 8080)
 
 ## 4. Compte de test
-
-Le script database.sql cree deux comptes utilisateurs pour la demonstration :
 
 | Login   | Mot de passe | Role  |
 |---------|---------------|-------|
 | admin   | admin123      | ADMIN |
 | agent   | agent123      | AGENT |
 
-## 5. Structure du projet
+## 5. Fonctionnalites detaillees
 
-src/main/java/sn/isi/microbank/
-- controller/     Servlets (controleurs)
-- dao/            Acces aux donnees (DAO, JPA)
-- model/          Entites JPA
-- filter/         Filtre de securite (protection des pages)
+### Authentification et securite
+- Connexion par login/mot de passe, session geree via HttpSession
+- Filter Jakarta EE (AuthFilter) protegeant toutes les pages necessitant une authentification
+- Deux roles distincts : ADMIN et AGENT
 
-src/main/webapp/
-- *.jsp           Vues
-- css/            Feuille de style partagee
-- WEB-INF/
-  - fragments/    Fragments JSP reutilisables (sidebar)
-  - web.xml
+### Gestion des clients
+- Ajout, modification et suppression de clients
+- Recherche par nom, prenom, telephone ou numero de piece
+- Liste paginee des clients
 
-src/main/resources/META-INF/persistence.xml   Configuration JPA
-database.sql                                   Script de creation de la base
+### Gestion des comptes bancaires
+- Ouverture d'un compte pour un client existant (avec depot initial optionnel), types COURANT ou EPARGNE
+- Consultation du detail d'un compte (solde, statut, titulaire)
+- Liste paginee de tous les comptes
 
-## 6. Fonctionnalites principales
+### Operations bancaires
+- Depot sur un compte
+- Retrait sur un
 
-- Authentification avec HttpSession et protection des pages via Filter
-- Gestion des clients (CRUD, recherche, pagination)
-- Gestion des comptes bancaires (ouverture, consultation, liste)
-- Operations bancaires : depot, retrait, virement - avec transactions JPA et rollback automatique en cas d'erreur
-- Historique des operations filtre (type, periode, montant) et pagine
-- Generation d'un releve de compte au format PDF (iText)
-- Export de l'historique au format CSV
-- Tableau de bord avec statistiques (nombre de clients, de comptes, operations du jour, solde total)
+## 5. Fonctionnalites detaillees
+
+### Authentification et securite
+- Connexion par login/mot de passe, session geree via HttpSession
+- Filter Jakarta EE (AuthFilter) protegeant toutes les pages necessitant une authentification
+- Deux roles distincts : ADMIN et AGENT
+
+### Gestion des clients
+- Ajout, modification et suppression de clients
+- Recherche par nom, prenom, telephone ou numero de piece
+- Liste paginee des clients
+
+### Gestion des comptes bancaires
+- Ouverture d'un compte pour un client existant (avec depot initial optionnel), types COURANT ou EPARGNE
+- Consultation du detail d'un compte (solde, statut, titulaire)
+- Liste paginee de tous les comptes
+
+### Operations bancaires
+- Depot sur un compte
+- Retrait sur un compte (avec verification du solde disponible)
+- Virement entre deux comptes distincts
+- Chaque operation est executee dans une transaction JPA unique : en cas d'erreur (solde insuffisant, compte inactif, etc.), l'ensemble des modifications est annule (rollback automatique)
+- Historique des operations d'un compte, filtrable par type, periode et montant, et pagine
+
+### Documents et exports
+- Generation d'un releve de compte au format PDF (bibliotheque iText), incluant la liste des operations et les totaux
+- Export de l'historique des operations au format CSV (compatible Excel, encodage UTF-8 avec BOM)
+
+### Tableau de bord
+- Statistiques en temps reel : nombre total de clients, nombre total de comptes, nombre d'operations effectuees le jour meme, solde total de l'ensemble des comptes
+- Acces rapide aux modules Clients, Comptes et Operations
+
+## 6. Structure du projet
 
 ## Auteur
 
 Amy Soumare - Licence 3 IAGE, Institut Superieur d'Informatique (ISI), Dakar
-Enseignant : M. GAYE Abdoulaye
